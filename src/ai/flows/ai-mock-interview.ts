@@ -14,14 +14,15 @@ import {z} from 'genkit';
 const AIMockInterviewInputSchema = z.object({
   jobDescription: z.string().describe('The description of the job being interviewed for.'),
   resume: z.string().describe('The resume of the candidate.'),
-  userResponse: z.string().describe('The user\'s response to the interview question.'),
+  userResponse: z.string().describe("The user's response to the interview question."),
   interviewQuestion: z.string().describe('The interview question asked by the AI.'),
 });
 export type AIMockInterviewInput = z.infer<typeof AIMockInterviewInputSchema>;
 
 const AIMockInterviewOutputSchema = z.object({
-  feedback: z.string().describe('Personalized feedback on the user\'s response.'),
+  feedback: z.string().describe("Personalized feedback on the user's response."),
   followUpQuestion: z.string().describe('A follow-up question for the user.'),
+  eyeContactFeedback: z.string().describe('Feedback on the user\'s eye contact and body language.'),
 });
 export type AIMockInterviewOutput = z.infer<typeof AIMockInterviewOutputSchema>;
 
@@ -49,7 +50,7 @@ The candidate responded with the following:
 
 {{userResponse}}
 
-Provide feedback to the candidate on their response. Also provide a follow up question to ask the candidate.
+Provide feedback to the candidate on their response. Also provide a follow up question to ask the candidate. Finally, provide feedback on the user's eye contact and body language based on their video.
 
 Make sure that the follow up question relates to either their job description or their resume.
 `,
