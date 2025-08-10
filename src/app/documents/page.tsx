@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from "react";
@@ -11,7 +12,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award, ExternalLink, CreditCard, IndianRupee, Users, Fingerprint, RectangleUser, BookMarked } from "lucide-react"
+import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award, ExternalLink, CreditCard, IndianRupee, Users, Fingerprint, RectangleVertical, BookMarked } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -180,7 +181,7 @@ const documentsData = [
   {
     id: "smart-card",
     title: "Smart Card (Ration)",
-    icon: <RectangleUser className="size-5 text-primary" />,
+    icon: <RectangleVertical className="size-5 text-primary" />,
     steps: [
       "Visit the food, civil supplies, and consumer affairs department website of your state.",
       "Find the application for a new ration card.",
@@ -256,7 +257,7 @@ export default function DocumentsPage() {
       <header className="flex flex-col gap-2">
         <h1 className="font-headline text-4xl font-bold">Document Acquisition Guide</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
-          Select the documents you need to acquire. We'll provide a step-by-step guide to help you through the process.
+          By addressing common challenges like unclear application procedures and delayed approvals, this module aims to provide users with a guided process to obtain necessary personal certificates. This includes step-by-step instructions, document checklists, and automated progress tracking to ensure users complete their applications successfully.
         </p>
       </header>
       
@@ -342,3 +343,5 @@ export default function DocumentsPage() {
     </div>
   )
 }
+
+    
