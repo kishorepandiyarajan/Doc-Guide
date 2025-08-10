@@ -6,7 +6,7 @@ export default function MockInterviewPage() {
       <header className="flex flex-col gap-2">
         <h1 className="font-headline text-4xl font-bold">AI Mock Interview</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
-          Practice your interview skills with an AI coach and get instant feedback on your performance and eye contact.
+          Practice your interview skills with an AI coach and get instant feedback.
         </p>
       </header>
       <main>

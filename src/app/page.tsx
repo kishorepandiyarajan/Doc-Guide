@@ -37,7 +37,7 @@ export default function Home() {
           href="/mock-interview"
           icon={<Video className="size-8 text-primary" />}
           title="AI Mock Interview"
-          description="Practice your interview skills with an AI coach and get instant feedback on your performance."
+          description="Practice your interview skills with an AI coach and get instant feedback."
         />
         <FeatureCard
           href="/chatbot"

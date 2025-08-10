@@ -129,7 +129,7 @@ export function MockInterview() {
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Prepare for Your Interview</CardTitle>
           <CardDescription>
-            First, provide the job description and your resume. Our AI will use this to conduct a realistic mock interview.
+            Provide the job description and your resume to start.
           </CardDescription>
         </CardHeader>
         <Form {...setupForm}>
@@ -180,7 +180,6 @@ export function MockInterview() {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Your Video Feed</CardTitle>
-            <CardDescription>The AI will analyze your eye contact and body language.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="relative aspect-video bg-muted rounded-md overflow-hidden border">
@@ -191,7 +190,7 @@ export function MockInterview() {
                 <Video className="h-4 w-4" />
                 <AlertTitle>Camera Access Required</AlertTitle>
                 <AlertDescription>
-                  Please allow camera access in your browser settings to use this feature. The video feed is for local analysis and is not recorded.
+                  Please allow camera access in your browser settings to use this feature.
                 </AlertDescription>
               </Alert>
             )}
@@ -201,8 +200,7 @@ export function MockInterview() {
 
       <Card className="flex flex-col h-[70vh]">
           <CardHeader>
-              <CardTitle className="font-headline text-2xl">Mock Interview with Lynx</CardTitle>
-              <CardDescription>Answer the questions to the best of your ability to get feedback.</CardDescription>
+              <CardTitle className="font-headline text-2xl">Mock Interview</CardTitle>
           </CardHeader>
           <CardContent className="flex-1 flex flex-col gap-4 overflow-y-auto pr-6">
             {messages.map((msg, index) => (
@@ -281,5 +279,3 @@ export function MockInterview() {
     </div>
   );
 }
-
-    
