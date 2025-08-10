@@ -59,7 +59,9 @@ function FeatureCard({ href, icon, title, description }: FeatureCardProps) {
       <CardContent>
         <Button asChild variant="outline" className="w-full">
           <Link href={href}>
-            Get Started <ArrowRight className="ml-2 size-4" />
+            <>
+              Get Started <ArrowRight className="ml-2 size-4" />
+            </>
           </Link>
         </Button>
       </CardContent>
