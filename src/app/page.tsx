@@ -36,7 +36,7 @@ export default function Home() {
         <FeatureCard
           href="/chatbot"
           icon={<MessageSquare className="size-8 text-primary" />}
-          title="AI Chatbot"
+          title="Lynx"
           description="Have questions? Our AI-powered chatbot is here to help you with any questions you may have."
         />
       </main>

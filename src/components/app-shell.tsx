@@ -27,7 +27,7 @@ const navItems = [
   { href: '/documents', label: 'Documents', icon: FileText },
   { href: '/scholarships', label: 'Scholarships', icon: GraduationCap },
   { href: '/jobs', label: 'Jobs', icon: Briefcase },
-  { href: '/chatbot', label: 'Chatbot', icon: MessageSquare },
+  { href: '/chatbot', label: 'Lynx', icon: MessageSquare },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

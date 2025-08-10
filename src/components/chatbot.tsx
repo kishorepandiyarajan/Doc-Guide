@@ -28,7 +28,7 @@ export function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'ai',
-      content: "Hello! I'm the Unlock Pathways AI assistant. How can I help you today?",
+      content: "Hello! I'm Lynx, the Unlock Pathways AI assistant. How can I help you today?",
     },
   ]);
   const { toast } = useToast();
@@ -64,7 +64,7 @@ export function Chatbot() {
   return (
     <Card className="flex flex-col h-[70vh]">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Chat</CardTitle>
+        <CardTitle className="font-headline text-2xl">Chat with Lynx</CardTitle>
         <CardDescription>Chat with our AI assistant to get your questions answered.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col gap-4 overflow-y-auto pr-6">
