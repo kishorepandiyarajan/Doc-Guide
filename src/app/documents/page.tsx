@@ -11,7 +11,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award, ExternalLink } from "lucide-react"
+import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award, ExternalLink, CreditCard, IndianRupee, Users, Fingerprint, RectangleUser, BookMarked } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -111,7 +111,7 @@ const documentsData = [
     ],
     applyLink: "https://www.cdc.gov/nchs/w2w/index.htm",
   },
-    {
+  {
     id: "professional-license",
     title: "Professional License",
     icon: <Award className="size-5 text-primary" />,
@@ -124,6 +124,96 @@ const documentsData = [
       "Pay all application and examination fees.",
     ],
     applyLink: "https://www.usa.gov/occupational-licenses",
+  },
+  {
+    id: "pan-card",
+    title: "PAN Card",
+    icon: <CreditCard className="size-5 text-primary" />,
+    steps: [
+      "Visit the official income tax portal.",
+      "Fill out Form 49A for Indian citizens.",
+      "Upload scanned copies of your photograph, signature, and proof of identity/address.",
+      "Pay the processing fee online.",
+      "Submit the form and save the acknowledgement number.",
+    ],
+    applyLink: "https://www.incometax.gov.in/iec/foportal/pan-services",
+  },
+  {
+    id: "income-certificate",
+    title: "Income Certificate",
+    icon: <IndianRupee className="size-5 text-primary" />,
+    steps: [
+      "Visit your state's e-District or revenue department portal.",
+      "Find the application for income certificate.",
+      "Fill in your personal details, income sources, and family information.",
+      "Upload required documents like address proof, ID proof, and income proof (salary slip, IT return).",
+      "Pay the nominal fee and submit the application.",
+    ],
+    applyLink: "https://services.india.gov.in/",
+  },
+  {
+    id: "community-certificate",
+    title: "Community Certificate",
+    icon: <Users className="size-5 text-primary" />,
+    steps: [
+      "Access your state's e-District or relevant government portal.",
+      "Locate the application for Community/Caste Certificate.",
+      "Complete the form with your family and caste details.",
+      "Upload supporting documents like address proof, father's caste certificate, and a self-declaration.",
+      "Submit the application and track its status online.",
+    ],
+    applyLink: "https://services.india.gov.in/",
+  },
+  {
+    id: "aadhar-card",
+    title: "Aadhar Card",
+    icon: <Fingerprint className="size-5 text-primary" />,
+    steps: [
+      "Book an appointment at a nearby Aadhar enrollment center.",
+      "Fill out the enrollment form.",
+      "Provide proof of identity and address documents.",
+      "Get your photograph, fingerprints, and iris scan taken at the center.",
+      "Collect the acknowledgement slip with your enrollment ID to track status.",
+    ],
+    applyLink: "https://uidai.gov.in/",
+  },
+  {
+    id: "smart-card",
+    title: "Smart Card (Ration)",
+    icon: <RectangleUser className="size-5 text-primary" />,
+    steps: [
+      "Visit the food, civil supplies, and consumer affairs department website of your state.",
+      "Find the application for a new ration card.",
+      "Fill in the head of the family's details and add other members.",
+      "Upload required documents like identity proof, address proof, and a photograph.",
+      "Submit the application and await verification.",
+    ],
+    applyLink: "https://nfsa.gov.in/portal/State_UT_NFSA_Portals",
+  },
+  {
+    id: "10th-marksheet",
+    title: "10th Mark Sheet (Duplicate)",
+    icon: <BookMarked className="size-5 text-primary" />,
+    steps: [
+      "Contact your school or the respective education board (e.g., CBSE, State Board).",
+      "Fill out the application form for a duplicate mark sheet.",
+      "Provide your roll number, year of examination, and other details.",
+      "Pay the required fee through the specified method.",
+      "Submit the form and required documents to the board's office.",
+    ],
+    applyLink: "https://www.cbse.gov.in/cbsenew/cbse.html",
+  },
+  {
+    id: "12th-marksheet",
+    title: "12th Mark Sheet (Duplicate)",
+    icon: <BookMarked className="size-5 text-primary" />,
+    steps: [
+      "Follow the same procedure as the 10th Mark Sheet, but specify it's for the 12th grade.",
+      "Fill out the specific form for the senior secondary examination.",
+      "Provide the correct roll number and year for your 12th-grade exams.",
+      "Pay the fee and submit the application to your education board.",
+    ],
+    applyLink: "https://www.cbse.gov.in/cbsenew/cbse.html",
   },
 ];
 
@@ -158,7 +248,7 @@ export default function DocumentsPage() {
   };
   
   const getSelectedDocumentsData = () => {
-    return documentsData.filter(doc => selectedDocs.includes(doc.id));
+    return documentsData.filter(doc => selectedDocs.includes(doc.id)).sort((a,b) => selectedDocs.indexOf(a.id) - selectedDocs.indexOf(b.id));
   };
 
   return (
@@ -174,7 +264,7 @@ export default function DocumentsPage() {
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Select Your Documents</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {documentsData.map((doc) => (
             <div key={doc.id} className="flex items-center space-x-3 p-4 border rounded-lg">
               <Checkbox
@@ -199,7 +289,7 @@ export default function DocumentsPage() {
           <h2 className="font-headline text-3xl font-bold mb-4">Application Procedures</h2>
            <Card>
             <CardContent className="p-0">
-              <Accordion type="multiple" className="w-full">
+              <Accordion type="multiple" className="w-full" defaultValue={selectedDocs}>
                 {getSelectedDocumentsData().map((doc) => (
                   <AccordionItem value={doc.id} key={doc.id}>
                     <AccordionTrigger className="px-6 text-lg hover:no-underline">
