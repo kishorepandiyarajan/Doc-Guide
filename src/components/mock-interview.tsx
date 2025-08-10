@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { aiMockInterview } from '@/ai/flows/ai-mock-interview';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
+import { generateImage } from '@/ai/flows/generate-image';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -16,6 +17,7 @@ import { Loader2, Send, Sparkles, User, Bot, Lightbulb, Video, Mic, BrainCircuit
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { Skeleton } from './ui/skeleton';
 
 const setupSchema = z.object({
   jobDescription: z.string().min(50, 'Please provide a more detailed job description.'),
@@ -35,7 +37,9 @@ type Message = {
 export function MockInterview() {
   const [isSetup, setIsSetup] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [interviewerImageUrl, setInterviewerImageUrl] = useState<string | null>(null);
   const [interviewState, setInterviewState] = useState({
     jobDescription: '',
     resume: '',
@@ -109,6 +113,24 @@ export function MockInterview() {
 
   async function handleSetup(values: z.infer<typeof setupSchema>) {
     setIsLoading(true);
+    setIsGeneratingImage(true);
+
+    generateImage({ prompt: "A photorealistic image of a professional interviewer, headshot, with a neutral background." })
+      .then(result => {
+        setInterviewerImageUrl(result.imageUrl);
+      })
+      .catch(error => {
+        console.error('Error generating image:', error);
+        toast({
+          variant: 'destructive',
+          title: 'Image Generation Error',
+          description: 'Failed to generate the virtual interviewer image. Using a placeholder.',
+        });
+      })
+      .finally(() => {
+        setIsGeneratingImage(false);
+      });
+
     const firstQuestion = 'Tell me about yourself and why you are interested in this role.';
     
     const audioUrl = await generateAndPlayAudio(firstQuestion);
@@ -219,7 +241,16 @@ export function MockInterview() {
           </CardHeader>
           <CardContent>
              <div className="relative aspect-video bg-muted rounded-md overflow-hidden border">
-                <Image src="https://placehold.co/600x400.png" alt="AI Interviewer" layout="fill" objectFit="cover" data-ai-hint="professional woman" />
+                {isGeneratingImage && <Skeleton className="w-full h-full" />}
+                {!isGeneratingImage && (
+                  <Image 
+                    src={interviewerImageUrl || "https://placehold.co/600x400.png"} 
+                    alt="AI Interviewer" 
+                    layout="fill" 
+                    objectFit="cover" 
+                    data-ai-hint="professional woman" 
+                  />
+                )}
              </div>
           </CardContent>
         </Card>
@@ -296,7 +327,7 @@ export function MockInterview() {
                 )}
               </div>
             ))}
-             {isLoading && (
+             {isLoading && !messages.some(m=>m.role === 'ai') && (
               <div className="flex items-start gap-3">
                 <div className="flex-shrink-0 size-8 rounded-full flex items-center justify-center bg-primary text-primary-foreground">
                   <Bot className="size-5" />
@@ -332,5 +363,3 @@ export function MockInterview() {
     </div>
   );
 }
-
-    
