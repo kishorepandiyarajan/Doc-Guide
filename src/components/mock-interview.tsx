@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { aiMockInterview } from '@/ai/flows/ai-mock-interview';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { generateImage } from '@/ai/flows/generate-image';
+import { generateVideo } from '@/ai/flows/generate-video';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -16,7 +17,6 @@ import { Button } from '@/components/ui/button';
 import { Loader2, Send, Sparkles, User, Bot, Lightbulb, Video, Mic, BrainCircuit } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
 import { Skeleton } from './ui/skeleton';
 
 const setupSchema = z.object({
@@ -37,9 +37,9 @@ type Message = {
 export function MockInterview() {
   const [isSetup, setIsSetup] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [interviewerImageUrl, setInterviewerImageUrl] = useState<string | null>(null);
+  const [interviewerVideoUrl, setInterviewerVideoUrl] = useState<string | null>(null);
   const [interviewState, setInterviewState] = useState({
     jobDescription: '',
     resume: '',
@@ -48,6 +48,8 @@ export function MockInterview() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const interviewerVideoRef = useRef<HTMLVideoElement>(null);
+
   const { toast } = useToast();
 
   useEffect(() => {
@@ -81,7 +83,23 @@ export function MockInterview() {
     const lastMessage = messages[messages.length - 1];
     if (lastMessage?.audioUrl && audioRef.current) {
       audioRef.current.src = lastMessage.audioUrl;
-      audioRef.current.play().catch(e => console.error("Audio play failed", e));
+      const playPromise = audioRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(e => console.error("Audio play failed", e));
+      }
+
+      if (interviewerVideoRef.current) {
+        const videoPromise = interviewerVideoRef.current.play();
+        if(videoPromise !== undefined) {
+            videoPromise.catch(e => console.error("Video play failed", e));
+        }
+      }
+
+      audioRef.current.onended = () => {
+        if (interviewerVideoRef.current) {
+          interviewerVideoRef.current.pause();
+        }
+      };
     }
   }, [messages]);
 
@@ -113,37 +131,42 @@ export function MockInterview() {
 
   async function handleSetup(values: z.infer<typeof setupSchema>) {
     setIsLoading(true);
-    setIsGeneratingImage(true);
+    setIsGenerating(true);
 
-    generateImage({ prompt: "A photorealistic image of a professional interviewer, headshot, with a neutral background." })
-      .then(result => {
-        setInterviewerImageUrl(result.imageUrl);
-      })
-      .catch(error => {
-        console.error('Error generating image:', error);
-        toast({
-          variant: 'destructive',
-          title: 'Image Generation Error',
-          description: 'Failed to generate the virtual interviewer image. Using a placeholder.',
-        });
-      })
-      .finally(() => {
-        setIsGeneratingImage(false);
+    try {
+      toast({ title: 'Generating virtual interviewer...', description: 'This may take a minute. Please wait.' });
+      const { imageUrl } = await generateImage({ prompt: "A photorealistic image of a professional interviewer, headshot, with a neutral office background." });
+      
+      const { videoUrl } = await generateVideo({ 
+        imageUrl, 
+        prompt: "Make the person in the image talk and blink their eyes, as if they are speaking on a video call." 
+      });
+      
+      setInterviewerVideoUrl(videoUrl);
+
+      const firstQuestion = 'Tell me about yourself and why you are interested in this role.';
+      
+      const audioUrl = await generateAndPlayAudio(firstQuestion);
+
+      setInterviewState({
+        jobDescription: values.jobDescription,
+        resume: values.resume,
+        currentQuestion: firstQuestion,
       });
 
-    const firstQuestion = 'Tell me about yourself and why you are interested in this role.';
-    
-    const audioUrl = await generateAndPlayAudio(firstQuestion);
-
-    setInterviewState({
-      jobDescription: values.jobDescription,
-      resume: values.resume,
-      currentQuestion: firstQuestion,
-    });
-
-    setMessages([{ role: 'ai', content: firstQuestion, audioUrl }]);
-    setIsSetup(true);
-    setIsLoading(false);
+      setMessages([{ role: 'ai', content: firstQuestion, audioUrl }]);
+      setIsSetup(true);
+    } catch(error) {
+      console.error('Error generating assets:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Asset Generation Error',
+        description: 'Failed to generate the virtual interviewer. Please try again.',
+      });
+    } finally {
+      setIsGenerating(false);
+      setIsLoading(false);
+    }
   }
 
   async function handleResponse(values: z.infer<typeof responseSchema>) {
@@ -223,7 +246,7 @@ export function MockInterview() {
             <CardFooter>
               <Button type="submit" disabled={isLoading}>
                 {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                Start Interview
+                {isGenerating ? 'Generating Interviewer...' : 'Start Interview'}
               </Button>
             </CardFooter>
           </form>
@@ -241,15 +264,9 @@ export function MockInterview() {
           </CardHeader>
           <CardContent>
              <div className="relative aspect-video bg-muted rounded-md overflow-hidden border">
-                {isGeneratingImage && <Skeleton className="w-full h-full" />}
-                {!isGeneratingImage && (
-                  <Image 
-                    src={interviewerImageUrl || "https://placehold.co/600x400.png"} 
-                    alt="AI Interviewer" 
-                    layout="fill" 
-                    objectFit="cover" 
-                    data-ai-hint="professional woman" 
-                  />
+                {isGenerating && <Skeleton className="w-full h-full" />}
+                {!isGenerating && interviewerVideoUrl && (
+                    <video ref={interviewerVideoRef} src={interviewerVideoUrl} loop className="w-full h-full object-cover" muted />
                 )}
              </div>
           </CardContent>
@@ -327,7 +344,7 @@ export function MockInterview() {
                 )}
               </div>
             ))}
-             {isLoading && !messages.some(m=>m.role === 'ai') && (
+             {isLoading && messages.length > 0 && (
               <div className="flex items-start gap-3">
                 <div className="flex-shrink-0 size-8 rounded-full flex items-center justify-center bg-primary text-primary-foreground">
                   <Bot className="size-5" />

@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverComponentsExternalPackages: ['wav'],
+    serverActions: {
+      bodySizeLimit: '4.5mb',
+      // Allow up to 2 minutes for video generation
+      timeout: 120,
+    },
   },
 };
 

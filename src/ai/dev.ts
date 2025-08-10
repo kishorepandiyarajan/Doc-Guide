@@ -7,3 +7,4 @@ import '@/ai/flows/job-matcher.ts';
 import '@/ai/flows/chatbot.ts';
 import '@/ai/flows/text-to-speech.ts';
 import '@/ai/flows/generate-image.ts';
+import '@/ai/flows/generate-video.ts';
