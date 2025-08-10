@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -12,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Loader2, Send, Sparkles, User, Bot, Lightbulb } from 'lucide-react';
 import { Separator } from './ui/separator';
+import { cn } from '@/lib/utils';
 
 const setupSchema = z.object({
   jobDescription: z.string().min(50, 'Please provide a more detailed job description.'),
@@ -141,22 +143,39 @@ export function MockInterview() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline text-2xl">Mock Interview in Progress</CardTitle>
-        <CardDescription>Answer the questions to the best of your ability. You'll receive feedback after each response.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-4">
+    <Card className="flex flex-col h-[70vh]">
+        <CardHeader>
+            <CardTitle className="font-headline text-2xl">Mock Interview</CardTitle>
+            <CardDescription>Answer the questions to the best of your ability to get feedback.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex-1 flex flex-col gap-4 overflow-y-auto pr-6">
           {messages.map((msg, index) => (
-            <div key={index} className={`flex items-start gap-4 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+            <div
+              key={index}
+              className={cn('flex items-start gap-3', {
+                'justify-end': msg.role === 'user',
+              })}
+            >
               {msg.role !== 'user' && (
-                <div className={`flex-shrink-0 size-8 rounded-full flex items-center justify-center ${msg.role === 'ai' ? 'bg-primary text-primary-foreground' : 'bg-accent text-accent-foreground'}`}>
-                   {msg.role === 'ai' && <Bot className="size-5" />}
-                   {msg.role === 'feedback' && <Lightbulb className="size-5" />}
+                <div
+                  className={cn(
+                    'flex-shrink-0 size-8 rounded-full flex items-center justify-center',
+                    {
+                      'bg-primary text-primary-foreground': msg.role === 'ai',
+                      'bg-accent text-accent-foreground': msg.role === 'feedback',
+                    }
+                  )}
+                >
+                  {msg.role === 'ai' && <Bot className="size-5" />}
+                  {msg.role === 'feedback' && <Lightbulb className="size-5" />}
                 </div>
               )}
-              <div className={`rounded-lg px-4 py-3 max-w-lg ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+              <div
+                className={cn('rounded-lg px-4 py-3 max-w-lg', {
+                  'bg-primary text-primary-foreground': msg.role === 'user',
+                  'bg-muted': msg.role !== 'user',
+                })}
+              >
                 {msg.role === 'feedback' && <p className="font-bold mb-2 text-accent-foreground">Feedback:</p>}
                 <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
               </div>
@@ -167,28 +186,29 @@ export function MockInterview() {
               )}
             </div>
           ))}
+        </CardContent>
+        <div className='p-4 border-t'>
+          <Form {...responseForm}>
+            <form onSubmit={responseForm.handleSubmit(handleResponse)} className="flex items-start gap-4">
+              <FormField
+                control={responseForm.control}
+                name="userResponse"
+                render={({ field }) => (
+                  <FormItem className="flex-grow">
+                    <FormControl>
+                      <Textarea placeholder="Type your response here..." {...field} rows={2} disabled={isLoading} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={isLoading} size="icon" className="shrink-0 mt-2">
+                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              </Button>
+            </form>
+          </Form>
         </div>
-        <Separator className="my-6"/>
-        <Form {...responseForm}>
-          <form onSubmit={responseForm.handleSubmit(handleResponse)} className="flex items-start gap-4">
-            <FormField
-              control={responseForm.control}
-              name="userResponse"
-              render={({ field }) => (
-                <FormItem className="flex-grow">
-                  <FormControl>
-                    <Textarea placeholder="Type your response here..." {...field} rows={3} disabled={isLoading} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" disabled={isLoading} size="icon" className="shrink-0 mt-2">
-              {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
     </Card>
   );
 }
+
