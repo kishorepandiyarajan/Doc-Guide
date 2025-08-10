@@ -137,12 +137,19 @@ export function MockInterview() {
       toast({ title: 'Generating virtual interviewer...', description: 'This may take a minute. Please wait.' });
       const { imageUrl } = await generateImage({ prompt: "A photorealistic image of a professional interviewer, headshot, with a neutral office background." });
       
-      const { videoUrl } = await generateVideo({ 
-        imageUrl, 
-        prompt: "Make the person in the image talk and blink their eyes, as if they are speaking on a video call." 
-      });
-      
-      setInterviewerVideoUrl(videoUrl);
+      try {
+        const { videoUrl } = await generateVideo({ 
+          imageUrl, 
+          prompt: "Make the person in the image talk and blink their eyes, as if they are speaking on a video call." 
+        });
+        setInterviewerVideoUrl(videoUrl);
+      } catch (e) {
+        toast({
+          variant: 'destructive',
+          title: 'Asset Generation Error',
+          description: 'Failed to generate the virtual interviewer. Please try again.',
+        });
+      }
 
       const firstQuestion = 'Tell me about yourself and why you are interested in this role.';
       
