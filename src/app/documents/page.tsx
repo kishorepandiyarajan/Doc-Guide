@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -5,10 +9,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Progress } from "@/components/ui/progress"
+import { Card, CardContent } from "@/components/ui/card"
 import { BookUser, Car, FileText, Globe } from "lucide-react"
 
-const documents = [
+const documentsData = [
   {
     value: "birth-certificate",
     title: "Birth Certificate",
@@ -60,21 +65,43 @@ const documents = [
       "Submit the completed application and documents to your local SSA office.",
     ],
   },
-]
+];
+
+type CheckedState = {
+  [key: string]: { [key: number]: boolean };
+};
 
 export default function DocumentsPage() {
+  const [checkedState, setCheckedState] = useState<CheckedState>({});
+
+  const handleCheckboxChange = (docValue: string, stepIndex: number, checked: boolean) => {
+    setCheckedState(prev => ({
+      ...prev,
+      [docValue]: {
+        ...(prev[docValue] || {}),
+        [stepIndex]: checked,
+      },
+    }));
+  };
+
+  const getProgress = (docValue: string, totalSteps: number) => {
+    if (totalSteps === 0) return 0;
+    const checkedSteps = Object.values(checkedState[docValue] || {}).filter(Boolean).length;
+    return (checkedSteps / totalSteps) * 100;
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-headline text-4xl font-bold">Document Acquisition Guide</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
-          Follow these step-by-step guides to obtain essential personal certificates.
+          Track your progress as you complete the steps to obtain essential personal certificates. By addressing common challenges like unclear application procedures and delayed approvals, we help you ensure a successful application.
         </p>
       </header>
       <Card>
         <CardContent className="p-0">
           <Accordion type="single" collapsible className="w-full">
-            {documents.map((doc) => (
+            {documentsData.map((doc) => (
               <AccordionItem value={doc.value} key={doc.value}>
                 <AccordionTrigger className="px-6 text-lg hover:no-underline">
                   <div className="flex items-center gap-3">
@@ -84,13 +111,20 @@ export default function DocumentsPage() {
                 </AccordionTrigger>
                 <AccordionContent className="px-6">
                   <div className="flex flex-col gap-4 pt-2">
-                    <p className="text-muted-foreground">
-                      Follow this checklist to complete your application. Mark each step as you complete it.
-                    </p>
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2">
+                      <p className="text-muted-foreground">
+                        Follow this checklist to complete your application. Your progress is tracked automatically.
+                      </p>
+                      <Progress value={getProgress(doc.value, doc.steps.length)} className="h-2" />
+                    </div>
+                    <div className="flex flex-col gap-3 pt-2">
                       {doc.steps.map((step, index) => (
                         <div key={index} className="flex items-center space-x-3">
-                          <Checkbox id={`${doc.value}-step-${index}`} />
+                          <Checkbox 
+                            id={`${doc.value}-step-${index}`} 
+                            onCheckedChange={(checked) => handleCheckboxChange(doc.value, index, !!checked)}
+                            checked={checkedState[doc.value]?.[index] || false}
+                          />
                           <label
                             htmlFor={`${doc.value}-step-${index}`}
                             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
