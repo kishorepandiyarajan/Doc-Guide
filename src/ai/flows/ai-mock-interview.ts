@@ -24,6 +24,7 @@ const AIMockInterviewOutputSchema = z.object({
   feedback: z.string().describe("Personalized feedback on the user's response."),
   followUpQuestion: z.string().describe('A follow-up question for the user.'),
   eyeContactFeedback: z.string().describe('Feedback on the user\'s eye contact and body language.'),
+  vocalConfidenceFeedback: z.string().describe('Feedback on the user\'s vocal confidence and tone.'),
 });
 export type AIMockInterviewOutput = z.infer<typeof AIMockInterviewOutputSchema>;
 
@@ -51,7 +52,7 @@ The candidate responded with the following:
 
 {{userResponse}}
 
-Provide feedback to the candidate on their response. Also provide a follow up question to ask the candidate. Finally, provide feedback on the user's eye contact and body language based on their video.
+Provide feedback to the candidate on their response. Also provide a follow up question to ask the candidate. Finally, provide feedback on the user's eye contact and body language based on their video and their vocal confidence from the text of their response.
 
 Make sure that the follow up question relates to either their job description or their resume.
 `,
@@ -68,5 +69,3 @@ const aiMockInterviewFlow = ai.defineFlow(
     return output!;
   }
 );
-
-    

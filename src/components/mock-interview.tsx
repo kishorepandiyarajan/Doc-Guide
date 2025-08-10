@@ -6,14 +6,16 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { aiMockInterview } from '@/ai/flows/ai-mock-interview';
+import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Loader2, Send, Sparkles, User, Bot, Lightbulb, Video } from 'lucide-react';
+import { Loader2, Send, Sparkles, User, Bot, Lightbulb, Video, Mic, BrainCircuit } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const setupSchema = z.object({
   jobDescription: z.string().min(50, 'Please provide a more detailed job description.'),
@@ -25,8 +27,9 @@ const responseSchema = z.object({
 });
 
 type Message = {
-  role: 'user' | 'ai' | 'feedback' | 'eye-contact';
+  role: 'user' | 'ai' | 'feedback' | 'eye-contact' | 'vocal-confidence';
   content: string;
+  audioUrl?: string;
 };
 
 export function MockInterview() {
@@ -40,6 +43,7 @@ export function MockInterview() {
   });
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -69,6 +73,13 @@ export function MockInterview() {
     }
   }, [isSetup, toast]);
 
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.play().catch(e => console.error("Audio play failed", e));
+    }
+  }, [messages]);
+
+
   const setupForm = useForm<z.infer<typeof setupSchema>>({
     resolver: zodResolver(setupSchema),
     defaultValues: { jobDescription: '', resume: '' },
@@ -79,15 +90,34 @@ export function MockInterview() {
     defaultValues: { userResponse: '' },
   });
 
+  const generateAndPlayAudio = async (text: string) => {
+    try {
+      const { audio } = await textToSpeech({ text });
+      return audio;
+    } catch (error) {
+      console.error('Error generating audio:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Audio Error',
+        description: 'Failed to generate audio for the question.',
+      });
+      return undefined;
+    }
+  }
+
   async function handleSetup(values: z.infer<typeof setupSchema>) {
     setIsLoading(true);
     const firstQuestion = 'Tell me about yourself and why you are interested in this role.';
+    
+    const audioUrl = await generateAndPlayAudio(firstQuestion);
+
     setInterviewState({
       jobDescription: values.jobDescription,
       resume: values.resume,
       currentQuestion: firstQuestion,
     });
-    setMessages([{ role: 'ai', content: firstQuestion }]);
+
+    setMessages([{ role: 'ai', content: firstQuestion, audioUrl }]);
     setIsSetup(true);
     setIsLoading(false);
   }
@@ -104,11 +134,15 @@ export function MockInterview() {
         userResponse: values.userResponse,
         interviewQuestion: interviewState.currentQuestion,
       });
+      
+      const audioUrl = await generateAndPlayAudio(result.followUpQuestion);
 
       const feedbackMessage: Message = { role: 'feedback', content: result.feedback };
       const eyeContactMessage: Message = { role: 'eye-contact', content: result.eyeContactFeedback };
-      const aiMessage: Message = { role: 'ai', content: result.followUpQuestion };
-      setMessages((prev) => [...prev, feedbackMessage, eyeContactMessage, aiMessage]);
+      const vocalConfidenceMessage: Message = { role: 'vocal-confidence', content: result.vocalConfidenceFeedback };
+      const aiMessage: Message = { role: 'ai', content: result.followUpQuestion, audioUrl };
+
+      setMessages((prev) => [...prev, feedbackMessage, eyeContactMessage, vocalConfidenceMessage, aiMessage]);
       setInterviewState((prev) => ({ ...prev, currentQuestion: result.followUpQuestion }));
     } catch (error) {
       console.error('Error in mock interview:', error);
@@ -129,7 +163,7 @@ export function MockInterview() {
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Prepare for Your Interview</CardTitle>
           <CardDescription>
-            Provide the job description and your resume to start.
+            Provide the job description and your resume to start. Our AI will then conduct a mock interview with you.
           </CardDescription>
         </CardHeader>
         <Form {...setupForm}>
@@ -175,8 +209,18 @@ export function MockInterview() {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8 items-start">
-      <div className="flex flex-col gap-4">
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="flex flex-col gap-6">
+         <Card>
+          <CardHeader>
+            <CardTitle className="font-headline">Virtual Interviewer</CardTitle>
+          </CardHeader>
+          <CardContent>
+             <div className="relative aspect-video bg-muted rounded-md overflow-hidden border">
+                <Image src="https://placehold.co/600x400.png" alt="AI Interviewer" layout="fill" objectFit="cover" data-ai-hint="professional woman" />
+             </div>
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Your Video Feed</CardTitle>
@@ -197,8 +241,7 @@ export function MockInterview() {
           </CardContent>
         </Card>
       </div>
-
-      <Card className="flex flex-col h-[70vh]">
+      <Card className="flex flex-col h-[80vh] lg:h-auto lg:max-h-[calc(100vh-12rem)]">
           <CardHeader>
               <CardTitle className="font-headline text-2xl">Mock Interview</CardTitle>
           </CardHeader>
@@ -218,12 +261,14 @@ export function MockInterview() {
                         'bg-primary text-primary-foreground': msg.role === 'ai',
                         'bg-accent text-accent-foreground': msg.role === 'feedback',
                         'bg-blue-500 text-white': msg.role === 'eye-contact',
+                        'bg-purple-500 text-white': msg.role === 'vocal-confidence'
                       }
                     )}
                   >
-                    {msg.role === 'ai' && <Bot className="size-5" />}
+                    {msg.role === 'ai' && <BrainCircuit className="size-5" />}
                     {msg.role === 'feedback' && <Lightbulb className="size-5" />}
                     {msg.role === 'eye-contact' && <Video className="size-5" />}
+                    {msg.role === 'vocal-confidence' && <Mic className="size-5" />}
                   </div>
                 )}
                 <div
@@ -232,9 +277,15 @@ export function MockInterview() {
                     'bg-muted': msg.role !== 'user',
                   })}
                 >
-                  {msg.role === 'feedback' && <p className="font-bold mb-2 text-accent-foreground">Feedback:</p>}
-                  {msg.role === 'eye-contact' && <p className="font-bold mb-2 text-blue-800">Eye Contact:</p>}
+                  {msg.role === 'feedback' && <p className="font-bold mb-1 text-accent-foreground">Feedback:</p>}
+                  {msg.role === 'eye-contact' && <p className="font-bold mb-1 text-blue-800">Eye Contact:</p>}
+                  {msg.role === 'vocal-confidence' && <p className="font-bold mb-1 text-purple-800">Vocal Confidence:</p>}
+                  
                   <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                  
+                  {msg.role === 'ai' && msg.audioUrl && (
+                     <audio ref={audioRef} src={msg.audioUrl} className="hidden" />
+                  )}
                 </div>
                 {msg.role === 'user' && (
                   <div className="flex-shrink-0 size-8 rounded-full flex items-center justify-center bg-secondary text-secondary-foreground">
