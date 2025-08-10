@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import React from "react";
 
 export default function Home() {
   return (
@@ -59,9 +60,9 @@ function FeatureCard({ href, icon, title, description }: FeatureCardProps) {
       <CardContent>
         <Button asChild variant="outline" className="w-full">
           <Link href={href}>
-            <>
+            <React.Fragment>
               Get Started <ArrowRight className="ml-2 size-4" />
-            </>
+            </React.Fragment>
           </Link>
         </Button>
       </CardContent>

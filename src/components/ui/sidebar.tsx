@@ -278,8 +278,10 @@ const SidebarTrigger = React.forwardRef<
       }}
       {...props}
     >
-      <PanelLeft />
-      <span className="sr-only">Toggle Sidebar</span>
+      <React.Fragment>
+        <PanelLeft />
+        <span className="sr-only">Toggle Sidebar</span>
+      </React.Fragment>
     </Button>
   )
 })
