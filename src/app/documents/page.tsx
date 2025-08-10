@@ -10,12 +10,12 @@ import {
 } from "@/components/ui/accordion"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BookUser, Car, FileText, Globe } from "lucide-react"
 
 const documentsData = [
   {
-    value: "birth-certificate",
+    id: "birth-certificate",
     title: "Birth Certificate",
     icon: <FileText className="size-5 text-primary" />,
     steps: [
@@ -28,7 +28,7 @@ const documentsData = [
     ],
   },
   {
-    value: "passport",
+    id: "passport",
     title: "Passport",
     icon: <Globe className="size-5 text-primary" />,
     steps: [
@@ -41,7 +41,7 @@ const documentsData = [
     ],
   },
   {
-    value: "drivers-license",
+    id: "drivers-license",
     title: "Driver's License",
     icon: <Car className="size-5 text-primary" />,
     steps: [
@@ -55,7 +55,7 @@ const documentsData = [
     ],
   },
   {
-    value: "social-security-card",
+    id: "social-security-card",
     title: "Social Security Card (Replacement)",
     icon: <BookUser className="size-5 text-primary" />,
     steps: [
@@ -72,22 +72,33 @@ type CheckedState = {
 };
 
 export default function DocumentsPage() {
+  const [selectedDocs, setSelectedDocs] = useState<string[]>([]);
   const [checkedState, setCheckedState] = useState<CheckedState>({});
 
-  const handleCheckboxChange = (docValue: string, stepIndex: number, checked: boolean) => {
+  const handleDocSelectionChange = (docId: string, checked: boolean) => {
+    setSelectedDocs(prev => 
+      checked ? [...prev, docId] : prev.filter(id => id !== docId)
+    );
+  };
+
+  const handleStepCheckboxChange = (docId: string, stepIndex: number, checked: boolean) => {
     setCheckedState(prev => ({
       ...prev,
-      [docValue]: {
-        ...(prev[docValue] || {}),
+      [docId]: {
+        ...(prev[docId] || {}),
         [stepIndex]: checked,
       },
     }));
   };
 
-  const getProgress = (docValue: string, totalSteps: number) => {
+  const getProgress = (docId: string, totalSteps: number) => {
     if (totalSteps === 0) return 0;
-    const checkedSteps = Object.values(checkedState[docValue] || {}).filter(Boolean).length;
+    const checkedSteps = Object.values(checkedState[docId] || {}).filter(Boolean).length;
     return (checkedSteps / totalSteps) * 100;
+  };
+  
+  const getSelectedDocumentsData = () => {
+    return documentsData.filter(doc => selectedDocs.includes(doc.id));
   };
 
   return (
@@ -95,52 +106,82 @@ export default function DocumentsPage() {
       <header className="flex flex-col gap-2">
         <h1 className="font-headline text-4xl font-bold">Document Acquisition Guide</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
-          Track your progress as you complete the steps to obtain essential personal certificates. By addressing common challenges like unclear application procedures and delayed approvals, we help you ensure a successful application.
+          Select the documents you need to acquire. We'll provide a step-by-step guide to help you through the process.
         </p>
       </header>
+      
       <Card>
-        <CardContent className="p-0">
-          <Accordion type="single" collapsible className="w-full">
-            {documentsData.map((doc) => (
-              <AccordionItem value={doc.value} key={doc.value}>
-                <AccordionTrigger className="px-6 text-lg hover:no-underline">
-                  <div className="flex items-center gap-3">
-                    {doc.icon}
-                    <span className="font-headline">{doc.title}</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="px-6">
-                  <div className="flex flex-col gap-4 pt-2">
-                    <div className="flex flex-col gap-2">
-                      <p className="text-muted-foreground">
-                        Follow this checklist to complete your application. Your progress is tracked automatically.
-                      </p>
-                      <Progress value={getProgress(doc.value, doc.steps.length)} className="h-2" />
-                    </div>
-                    <div className="flex flex-col gap-3 pt-2">
-                      {doc.steps.map((step, index) => (
-                        <div key={index} className="flex items-center space-x-3">
-                          <Checkbox 
-                            id={`${doc.value}-step-${index}`} 
-                            onCheckedChange={(checked) => handleCheckboxChange(doc.value, index, !!checked)}
-                            checked={checkedState[doc.value]?.[index] || false}
-                          />
-                          <label
-                            htmlFor={`${doc.value}-step-${index}`}
-                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                          >
-                            {step}
-                          </label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl">Select Your Documents</CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {documentsData.map((doc) => (
+            <div key={doc.id} className="flex items-center space-x-3 p-4 border rounded-lg">
+              <Checkbox
+                id={doc.id}
+                onCheckedChange={(checked) => handleDocSelectionChange(doc.id, !!checked)}
+                checked={selectedDocs.includes(doc.id)}
+              />
+              <label
+                htmlFor={doc.id}
+                className="flex items-center gap-3 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              >
+                {doc.icon}
+                <span className="font-headline text-base">{doc.title}</span>
+              </label>
+            </div>
+          ))}
         </CardContent>
       </Card>
+
+      {selectedDocs.length > 0 && (
+        <div>
+          <h2 className="font-headline text-3xl font-bold mb-4">Application Procedures</h2>
+           <Card>
+            <CardContent className="p-0">
+              <Accordion type="multiple" className="w-full">
+                {getSelectedDocumentsData().map((doc) => (
+                  <AccordionItem value={doc.id} key={doc.id}>
+                    <AccordionTrigger className="px-6 text-lg hover:no-underline">
+                      <div className="flex items-center gap-3">
+                        {doc.icon}
+                        <span className="font-headline">{doc.title}</span>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="px-6">
+                      <div className="flex flex-col gap-4 pt-2">
+                        <div className="flex flex-col gap-2">
+                          <p className="text-muted-foreground">
+                            Follow this checklist to complete your application. Your progress is tracked automatically.
+                          </p>
+                          <Progress value={getProgress(doc.id, doc.steps.length)} className="h-2" />
+                        </div>
+                        <div className="flex flex-col gap-3 pt-2">
+                          {doc.steps.map((step, index) => (
+                            <div key={index} className="flex items-center space-x-3">
+                              <Checkbox 
+                                id={`${doc.id}-step-${index}`} 
+                                onCheckedChange={(checked) => handleStepCheckboxChange(doc.id, index, !!checked)}
+                                checked={checkedState[doc.id]?.[index] || false}
+                              />
+                              <label
+                                htmlFor={`${doc.id}-step-${index}`}
+                                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                              >
+                                {step}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   )
 }
