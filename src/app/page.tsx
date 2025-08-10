@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
+import { FileText, GraduationCap, Briefcase, ArrowRight, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
@@ -14,7 +14,7 @@ export default function Home() {
         </p>
       </header>
 
-      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <FeatureCard
           href="/documents"
           icon={<FileText className="size-8 text-primary" />}
@@ -32,6 +32,12 @@ export default function Home() {
           icon={<Briefcase className="size-8 text-primary" />}
           title="Career Advancement"
           description="From AI-driven job matching to mock interviews with personalized feedback, we provide the tools you need to advance your career."
+        />
+        <FeatureCard
+          href="/chatbot"
+          icon={<MessageSquare className="size-8 text-primary" />}
+          title="AI Chatbot"
+          description="Have questions? Our AI-powered chatbot is here to help you with any questions you may have."
         />
       </main>
     </div>
