@@ -161,11 +161,13 @@ export function MockInterview() {
                   </FormItem>
                 )}
               />
+            </CardContent>
+            <CardFooter>
               <Button type="submit" disabled={isLoading}>
                 {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
                 Start Interview
               </Button>
-            </CardContent>
+            </CardFooter>
           </form>
         </Form>
       </Card>
@@ -173,21 +175,23 @@ export function MockInterview() {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
+    <div className="grid md:grid-cols-2 gap-8 items-start">
       <div className="flex flex-col gap-4">
         <Card>
           <CardHeader>
-            <CardTitle>Your Video Feed</CardTitle>
+            <CardTitle className="font-headline">Your Video Feed</CardTitle>
+            <CardDescription>The AI will analyze your eye contact and body language.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="relative aspect-video bg-muted rounded-md overflow-hidden">
+            <div className="relative aspect-video bg-muted rounded-md overflow-hidden border">
               <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted />
             </div>
             {hasCameraPermission === false && (
               <Alert variant="destructive" className="mt-4">
+                <Video className="h-4 w-4" />
                 <AlertTitle>Camera Access Required</AlertTitle>
                 <AlertDescription>
-                  Please allow camera access in your browser settings to use this feature.
+                  Please allow camera access in your browser settings to use this feature. The video feed is for local analysis and is not recorded.
                 </AlertDescription>
               </Alert>
             )}
@@ -197,7 +201,7 @@ export function MockInterview() {
 
       <Card className="flex flex-col h-[70vh]">
           <CardHeader>
-              <CardTitle className="font-headline text-2xl">Mock Interview</CardTitle>
+              <CardTitle className="font-headline text-2xl">Mock Interview with Lynx</CardTitle>
               <CardDescription>Answer the questions to the best of your ability to get feedback.</CardDescription>
           </CardHeader>
           <CardContent className="flex-1 flex flex-col gap-4 overflow-y-auto pr-6">
