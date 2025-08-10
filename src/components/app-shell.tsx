@@ -4,7 +4,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Briefcase, FileText, GraduationCap, Home, MessageSquare, School } from 'lucide-react';
+import { Briefcase, FileText, GraduationCap, Home, MessageSquare, School, Video } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import {
@@ -27,6 +27,7 @@ const navItems = [
   { href: '/documents', label: 'Documents', icon: FileText },
   { href: '/scholarships', label: 'Scholarships', icon: GraduationCap },
   { href: '/jobs', label: 'Jobs', icon: Briefcase },
+  { href: '/mock-interview', label: 'Mock Interview', icon: Video },
   { href: '/chatbot', label: 'Lynx', icon: MessageSquare },
 ];
 
