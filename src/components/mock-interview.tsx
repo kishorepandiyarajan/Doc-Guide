@@ -74,7 +74,9 @@ export function MockInterview() {
   }, [isSetup, toast]);
 
   useEffect(() => {
-    if (audioRef.current) {
+    const lastMessage = messages[messages.length - 1];
+    if (lastMessage?.audioUrl && audioRef.current) {
+      audioRef.current.src = lastMessage.audioUrl;
       audioRef.current.play().catch(e => console.error("Audio play failed", e));
     }
   }, [messages]);
@@ -210,7 +212,7 @@ export function MockInterview() {
 
   return (
     <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-6 lg:order-2">
          <Card>
           <CardHeader>
             <CardTitle className="font-headline">Virtual Interviewer</CardTitle>
@@ -241,7 +243,7 @@ export function MockInterview() {
           </CardContent>
         </Card>
       </div>
-      <Card className="flex flex-col h-[80vh] lg:h-auto lg:max-h-[calc(100vh-12rem)]">
+      <Card className="flex flex-col h-[80vh] lg:h-auto lg:max-h-[calc(100vh-12rem)] lg:order-1 lg:row-span-2">
           <CardHeader>
               <CardTitle className="font-headline text-2xl">Mock Interview</CardTitle>
           </CardHeader>
@@ -330,3 +332,5 @@ export function MockInterview() {
     </div>
   );
 }
+
+    
