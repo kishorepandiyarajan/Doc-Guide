@@ -1,0 +1,194 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { aiMockInterview } from '@/ai/flows/ai-mock-interview';
+import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { Loader2, Send, Sparkles, User, Bot, Lightbulb } from 'lucide-react';
+import { Separator } from './ui/separator';
+
+const setupSchema = z.object({
+  jobDescription: z.string().min(50, 'Please provide a more detailed job description.'),
+  resume: z.string().min(50, 'Please provide a more detailed resume.'),
+});
+
+const responseSchema = z.object({
+  userResponse: z.string().min(10, 'Please provide a more detailed response.'),
+});
+
+type Message = {
+  role: 'user' | 'ai' | 'feedback';
+  content: string;
+};
+
+export function MockInterview() {
+  const [isSetup, setIsSetup] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [interviewState, setInterviewState] = useState({
+    jobDescription: '',
+    resume: '',
+    currentQuestion: '',
+  });
+  const { toast } = useToast();
+
+  const setupForm = useForm<z.infer<typeof setupSchema>>({
+    resolver: zodResolver(setupSchema),
+    defaultValues: { jobDescription: '', resume: '' },
+  });
+
+  const responseForm = useForm<z.infer<typeof responseSchema>>({
+    resolver: zodResolver(responseSchema),
+    defaultValues: { userResponse: '' },
+  });
+
+  async function handleSetup(values: z.infer<typeof setupSchema>) {
+    setIsLoading(true);
+    const firstQuestion = 'Tell me about yourself and why you are interested in this role.';
+    setInterviewState({
+      jobDescription: values.jobDescription,
+      resume: values.resume,
+      currentQuestion: firstQuestion,
+    });
+    setMessages([{ role: 'ai', content: firstQuestion }]);
+    setIsSetup(true);
+    setIsLoading(false);
+  }
+
+  async function handleResponse(values: z.infer<typeof responseSchema>) {
+    setIsLoading(true);
+    const userMessage: Message = { role: 'user', content: values.userResponse };
+    setMessages((prev) => [...prev, userMessage]);
+    responseForm.reset();
+
+    try {
+      const result = await aiMockInterview({
+        ...interviewState,
+        userResponse: values.userResponse,
+        interviewQuestion: interviewState.currentQuestion,
+      });
+
+      const feedbackMessage: Message = { role: 'feedback', content: result.feedback };
+      const aiMessage: Message = { role: 'ai', content: result.followUpQuestion };
+      setMessages((prev) => [...prev, feedbackMessage, aiMessage]);
+      setInterviewState((prev) => ({ ...prev, currentQuestion: result.followUpQuestion }));
+    } catch (error) {
+      console.error('Error in mock interview:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'An AI error occurred. Please try again.',
+      });
+       setMessages((prev) => prev.slice(0, -1)); // Remove user message on error
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  if (!isSetup) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl">Prepare for Your Interview</CardTitle>
+          <CardDescription>
+            First, provide the job description and your resume. Our AI will use this to conduct a realistic mock interview.
+          </CardDescription>
+        </CardHeader>
+        <Form {...setupForm}>
+          <form onSubmit={setupForm.handleSubmit(handleSetup)}>
+            <CardContent className="space-y-4">
+              <FormField
+                control={setupForm.control}
+                name="jobDescription"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Job Description</FormLabel>
+                    <FormControl>
+                      <Textarea placeholder="Paste the full job description here..." {...field} rows={8} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={setupForm.control}
+                name="resume"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Your Resume</FormLabel>
+                    <FormControl>
+                      <Textarea placeholder="Paste your resume here..." {...field} rows={8} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={isLoading}>
+                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                Start Interview
+              </Button>
+            </CardContent>
+          </form>
+        </Form>
+      </Card>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-headline text-2xl">Mock Interview in Progress</CardTitle>
+        <CardDescription>Answer the questions to the best of your ability. You'll receive feedback after each response.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-4">
+          {messages.map((msg, index) => (
+            <div key={index} className={`flex items-start gap-4 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+              {msg.role !== 'user' && (
+                <div className={`flex-shrink-0 size-8 rounded-full flex items-center justify-center ${msg.role === 'ai' ? 'bg-primary text-primary-foreground' : 'bg-accent text-accent-foreground'}`}>
+                   {msg.role === 'ai' && <Bot className="size-5" />}
+                   {msg.role === 'feedback' && <Lightbulb className="size-5" />}
+                </div>
+              )}
+              <div className={`rounded-lg px-4 py-3 max-w-lg ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                {msg.role === 'feedback' && <p className="font-bold mb-2 text-accent-foreground">Feedback:</p>}
+                <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+              </div>
+              {msg.role === 'user' && (
+                <div className="flex-shrink-0 size-8 rounded-full flex items-center justify-center bg-secondary text-secondary-foreground">
+                  <User className="size-5" />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        <Separator className="my-6"/>
+        <Form {...responseForm}>
+          <form onSubmit={responseForm.handleSubmit(handleResponse)} className="flex items-start gap-4">
+            <FormField
+              control={responseForm.control}
+              name="userResponse"
+              render={({ field }) => (
+                <FormItem className="flex-grow">
+                  <FormControl>
+                    <Textarea placeholder="Type your response here..." {...field} rows={3} disabled={isLoading} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" disabled={isLoading} size="icon" className="shrink-0 mt-2">
+              {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            </Button>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}
