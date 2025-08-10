@@ -11,7 +11,9 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award } from "lucide-react"
+import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award, ExternalLink } from "lucide-react"
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const documentsData = [
   {
@@ -26,6 +28,7 @@ const documentsData = [
       "Submit your application by mail, online, or in person.",
       "Wait for processing and delivery.",
     ],
+    applyLink: "https://www.cdc.gov/nchs/w2w/index.htm",
   },
   {
     id: "passport",
@@ -39,6 +42,7 @@ const documentsData = [
       "Calculate and pay fees.",
       "Submit your application package at a passport acceptance facility.",
     ],
+    applyLink: "https://travel.state.gov/content/travel/en/passports/how-apply.html",
   },
   {
     id: "drivers-license",
@@ -53,6 +57,7 @@ const documentsData = [
       "Schedule and pass the road test.",
       "Pay the licensing fees.",
     ],
+    applyLink: "https://www.usa.gov/driver-license",
   },
   {
     id: "social-security-card",
@@ -64,6 +69,7 @@ const documentsData = [
       "Provide evidence of your U.S. citizenship (if not already in SSA records).",
       "Submit the completed application and documents to your local SSA office.",
     ],
+    applyLink: "https://www.ssa.gov/ssnumber/",
   },
   {
     id: "state-id",
@@ -77,6 +83,7 @@ const documentsData = [
       "Have your photo taken.",
       "Pay the application fee.",
     ],
+    applyLink: "https://www.usa.gov/state-id-card",
   },
   {
     id: "voter-registration",
@@ -89,6 +96,7 @@ const documentsData = [
       "Submit the form to your state or local election office.",
       "Wait for your voter registration card to arrive by mail.",
     ],
+    applyLink: "https://vote.gov/",
   },
   {
     id: "marriage-certificate",
@@ -101,6 +109,7 @@ const documentsData = [
       "Pay the required fee.",
       "Submit the application via mail, online, or in-person.",
     ],
+    applyLink: "https://www.cdc.gov/nchs/w2w/index.htm",
   },
     {
     id: "professional-license",
@@ -114,6 +123,7 @@ const documentsData = [
       "Register for and pass any required examinations.",
       "Pay all application and examination fees.",
     ],
+    applyLink: "https://www.usa.gov/occupational-licenses",
   },
 ];
 
@@ -222,6 +232,13 @@ export default function DocumentsPage() {
                               </label>
                             </div>
                           ))}
+                        </div>
+                        <div className="pt-4">
+                          <Button asChild>
+                            <Link href={doc.applyLink} target="_blank" rel="noopener noreferrer">
+                               Apply Now <ExternalLink className="ml-2 size-4" />
+                            </Link>
+                          </Button>
                         </div>
                       </div>
                     </AccordionContent>
