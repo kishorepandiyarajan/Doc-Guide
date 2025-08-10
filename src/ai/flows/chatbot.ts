@@ -30,7 +30,7 @@ const prompt = ai.definePrompt({
   name: 'chatbotPrompt',
   input: {schema: ChatInputSchema},
   output: {schema: ChatOutputSchema},
-  prompt: `You are a helpful assistant for the Unlock Pathways application named Lynx.
+  prompt: `You are a helpful assistant for the Doc Guide application named Lynx.
 
 Your role is to answer user questions about the application and its features.
 

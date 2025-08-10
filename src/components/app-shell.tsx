@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <Link href="/" className="flex items-center gap-2">
             <School className="size-7 text-primary" />
-            <span className="font-headline text-xl font-semibold text-primary">Unlock Pathways</span>
+            <span className="font-headline text-xl font-semibold text-primary">Doc Guide</span>
           </Link>
         </SidebarHeader>
         <SidebarContent>
@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarFooter className="group-data-[collapsible=icon]:hidden">
           <Separator className="mb-2" />
           <div className="text-center text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Unlock Pathways
+            &copy; {new Date().getFullYear()} Doc Guide
           </div>
         </SidebarFooter>
       </Sidebar>

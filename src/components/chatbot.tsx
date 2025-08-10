@@ -28,7 +28,7 @@ export function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'ai',
-      content: "Hello! I'm Lynx, the Unlock Pathways AI assistant. How can I help you today?",
+      content: "Hello! I'm Lynx, the Doc Guide AI assistant. How can I help you today?",
     },
   ]);
   const { toast } = useToast();

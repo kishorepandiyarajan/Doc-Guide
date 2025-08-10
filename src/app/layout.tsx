@@ -4,8 +4,8 @@ import { AppShell } from '@/components/app-shell';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Unlock Pathways',
-  description: 'Unlock your potential with streamlined access to documents, scholarships, and job opportunities.',
+  title: 'Doc Guide',
+  description: 'Streamlined access to documents, scholarships, and job opportunities.',
 };
 
 export default function RootLayout({
