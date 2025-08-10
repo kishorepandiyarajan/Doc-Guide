@@ -49,10 +49,12 @@ function FeatureCard({ href, icon, title, description }: FeatureCardProps) {
     <Card className="flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
       <CardHeader>
         <div className="mb-4">{icon}</div>
-        <CardTitle className="font-headline text-2xl">{title}</CardTitle>
-        <CardDescription className="text-base pt-2">
-          {description}
-        </CardDescription>
+        <div>
+          <CardTitle className="font-headline text-2xl">{title}</CardTitle>
+          <CardDescription className="text-base pt-2">
+            {description}
+          </CardDescription>
+        </div>
       </CardHeader>
       <CardContent>
         <Button asChild variant="outline" className="w-full">
