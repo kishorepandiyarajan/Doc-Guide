@@ -11,7 +11,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookUser, Car, FileText, Globe } from "lucide-react"
+import { BookUser, Car, FileText, Globe, UserSquare, Vote, HeartHandshake, Award } from "lucide-react"
 
 const documentsData = [
   {
@@ -63,6 +63,56 @@ const documentsData = [
       "Provide evidence of your identity (e.g., U.S. driver's license).",
       "Provide evidence of your U.S. citizenship (if not already in SSA records).",
       "Submit the completed application and documents to your local SSA office.",
+    ],
+  },
+  {
+    id: "state-id",
+    title: "State ID Card",
+    icon: <UserSquare className="size-5 text-primary" />,
+    steps: [
+      "Visit your state's Department of Motor Vehicles (DMV) website.",
+      "Gather required documents (proof of identity, residency, Social Security number).",
+      "Complete the application form for an ID card.",
+      "Visit a DMV office in person.",
+      "Have your photo taken.",
+      "Pay the application fee.",
+    ],
+  },
+  {
+    id: "voter-registration",
+    title: "Voter Registration Card",
+    icon: <Vote className="size-5 text-primary" />,
+    steps: [
+      "Check your eligibility to vote.",
+      "Find your state's voter registration application (available online at vote.gov).",
+      "Complete the National Mail Voter Registration Form.",
+      "Submit the form to your state or local election office.",
+      "Wait for your voter registration card to arrive by mail.",
+    ],
+  },
+  {
+    id: "marriage-certificate",
+    title: "Marriage Certificate",
+    icon: <HeartHandshake className="size-5 text-primary" />,
+    steps: [
+      "Identify the vital records office in the county or state where the marriage license was issued.",
+      "Complete the request form for a certified copy.",
+      "Provide information about the couple (full names, date of marriage).",
+      "Pay the required fee.",
+      "Submit the application via mail, online, or in-person.",
+    ],
+  },
+    {
+    id: "professional-license",
+    title: "Professional License",
+    icon: <Award className="size-5 text-primary" />,
+    steps: [
+      "Identify the specific licensing board for your profession in your state.",
+      "Verify you meet all educational and experience requirements.",
+      "Complete the license application form provided by the board.",
+      "Submit transcripts, references, and other required documentation.",
+      "Register for and pass any required examinations.",
+      "Pay all application and examination fees.",
     ],
   },
 ];
