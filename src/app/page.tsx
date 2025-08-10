@@ -30,14 +30,8 @@ export default function Home() {
         <FeatureCard
           href="/jobs"
           icon={<Briefcase className="size-8 text-primary" />}
-          title="AI Job Matching"
-          description="Let our AI analyze your resume and suggest the perfect job roles and companies for you."
-        />
-        <FeatureCard
-          href="/mock-interview"
-          icon={<Video className="size-8 text-primary" />}
-          title="AI Mock Interview"
-          description="Practice your interview skills with an AI coach and get instant feedback."
+          title="AI Job Tools"
+          description="Let our AI analyze your resume, suggest jobs, and practice interviewing with you."
         />
         <FeatureCard
           href="/chatbot"
