@@ -18,8 +18,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  serverExternalPackages: ['wav'],
   experimental: {
-    serverComponentsExternalPackages: ['wav'],
     serverActions: {
       bodySizeLimit: '4.5mb',
       // Allow up to 2 minutes for video generation
