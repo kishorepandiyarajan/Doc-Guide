@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import * as React from 'react';
@@ -73,8 +74,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6 md:hidden">
           <SidebarTrigger>
-            <School className="size-5" />
-            <span className="sr-only">Toggle navigation menu</span>
+              <School className="size-5" />
+              <span className="sr-only">Toggle navigation menu</span>
           </SidebarTrigger>
         </header>
         <main className="flex-1 p-4 sm:p-6">{children}</main>

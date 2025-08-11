@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import * as React from "react"
@@ -264,25 +265,24 @@ const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
   React.ComponentProps<typeof Button>
 >(({ className, children, onClick, ...props }, ref) => {
-  const { toggleSidebar } = useSidebar();
-
+  const { toggleSidebar } = useSidebar()
   return (
     <Button
       ref={ref}
       data-sidebar="trigger"
       variant="ghost"
       size="icon"
-      className={cn('h-7 w-7', className)}
+      className={cn("md:hidden h-7 w-7", className)}
       onClick={(event) => {
-        onClick?.(event);
-        toggleSidebar();
+        onClick?.(event)
+        toggleSidebar()
       }}
       {...props}
     >
       {children}
     </Button>
-  );
-});
+  )
+})
 SidebarTrigger.displayName = "SidebarTrigger"
 
 const SidebarRail = React.forwardRef<
