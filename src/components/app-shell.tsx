@@ -36,11 +36,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { toast } = useToast();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   // Don't render the AppShell on the login or signup page
   if (pathname === '/' || pathname === '/signup') {
@@ -59,10 +54,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setIsMobileMenuOpen(false);
     handleLogout();
   };
-
-  if (!isMounted) {
-    return null; 
-  }
 
   return (
     <div className="flex min-h-screen w-full flex-col">
