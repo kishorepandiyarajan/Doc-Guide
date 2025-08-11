@@ -13,12 +13,15 @@ import {
   School,
   Menu,
   LogOut,
+  User,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import { useToast } from '@/hooks/use-toast';
+import { Avatar, AvatarFallback } from './ui/avatar';
+import { Separator } from './ui/separator';
 
 const navItems = [
   { href: '/home', label: 'Home', icon: Home },
@@ -63,25 +66,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary-foreground/80',
-                  pathname === item.href
-                    ? 'text-primary-foreground'
-                    : 'text-primary-foreground/60'
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-             <Button variant="ghost" onClick={handleLogout}>
-                <LogOut className="mr-2" /> Log Out
-            </Button>
-          </nav>
+          <div className="hidden items-center gap-6 md:flex">
+            <nav className="flex items-center gap-6">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    'text-sm font-medium transition-colors hover:text-primary-foreground/80',
+                    pathname.startsWith(item.href) && item.href !== '/home' || pathname === item.href
+                      ? 'text-primary-foreground'
+                      : 'text-primary-foreground/60'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <Avatar className="size-8">
+                  <AvatarFallback>
+                    <User className="size-5" />
+                  </AvatarFallback>
+                </Avatar>
+                <span className="text-sm font-medium">User</span>
+              </div>
+              <Button variant="ghost" size="sm" onClick={handleLogout}>
+                  <LogOut className="mr-2" /> Log Out
+              </Button>
+            </div>
+          </div>
 
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -94,14 +109,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="bg-primary text-primary-foreground">
+            <SheetContent side="right" className="bg-primary text-primary-foreground flex flex-col">
               <nav className="grid gap-6 text-lg font-medium pt-8">
-              <Link href="/home" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                <School className="size-7" />
-                <span className="font-headline text-xl font-semibold">
-                  Unlock Pathways
-                </span>
-              </Link>
+                <Link href="/home" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
+                  <School className="size-7" />
+                  <span className="font-headline text-xl font-semibold">
+                    Unlock Pathways
+                  </span>
+                </Link>
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
@@ -109,24 +124,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
                       'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80',
-                      pathname === item.href ? 'text-primary-foreground bg-primary-foreground/10' : 'text-primary-foreground/60'
+                      pathname.startsWith(item.href) && item.href !== '/home' || pathname === item.href ? 'text-primary-foreground bg-primary-foreground/10' : 'text-primary-foreground/60'
                     )}
                   >
                     <item.icon className="h-5 w-5" />
                     {item.label}
                   </Link>
                 ))}
-                 <div
-                    onClick={handleMobileLogout}
-                    className={cn(
-                      'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80 cursor-pointer',
-                      'text-primary-foreground/60'
-                    )}
-                  >
-                    <LogOut className="h-5 w-5" />
-                    Log Out
-                  </div>
               </nav>
+              <div className="mt-auto flex flex-col gap-4">
+                <Separator className="bg-primary-foreground/20" />
+                <div className="flex items-center gap-3 px-3">
+                   <Avatar className="size-9">
+                    <AvatarFallback>
+                      <User className="size-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="font-medium">User</span>
+                </div>
+                <div
+                  onClick={handleMobileLogout}
+                  className={cn(
+                    'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80 cursor-pointer',
+                    'text-primary-foreground/60'
+                  )}
+                >
+                  <LogOut className="h-5 w-5" />
+                  Log Out
+                </div>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
