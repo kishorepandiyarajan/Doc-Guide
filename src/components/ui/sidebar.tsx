@@ -281,7 +281,11 @@ const SidebarTrigger = React.forwardRef<
     setIsMounted(true);
   }, []);
 
-  if (!isMounted || !isMobile) {
+  if (!isMounted) {
+    return null;
+  }
+  
+  if (!isMobile) {
     return null;
   }
 
@@ -335,7 +339,7 @@ SidebarRail.displayName = "SidebarRail"
 
 const SidebarInset = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"main">
+  React.ComponentProps<"div">
 >(({ className, ...props }, ref) => {
   return (
     <main

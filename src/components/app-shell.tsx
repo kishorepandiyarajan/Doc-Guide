@@ -5,7 +5,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Briefcase, FileText, GraduationCap, Home, MessageSquare, School } from 'lucide-react';
+import { Briefcase, FileText, GraduationCap, Home, MessageSquare, School, PanelLeft } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import {
@@ -73,10 +73,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6 md:hidden">
-          <SidebarTrigger>
-              <School className="size-5" />
-              <span className="sr-only">Toggle navigation menu</span>
-          </SidebarTrigger>
+            <SidebarTrigger>
+              <PanelLeft />
+              <span className="sr-only">Toggle Sidebar</span>
+            </SidebarTrigger>
         </header>
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </SidebarInset>
