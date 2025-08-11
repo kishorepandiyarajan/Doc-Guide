@@ -18,7 +18,7 @@ import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: Home },
+  { href: '/home', label: 'Home', icon: Home },
   { href: '/documents', label: 'Documents', icon: FileText },
   { href: '/scholarships', label: 'Scholarships', icon: GraduationCap },
   { href: '/jobs', label: 'Jobs', icon: Briefcase },
@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen w-full flex-col">
       <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/home" className="flex items-center gap-2">
             <School className="size-7" />
             <span className="font-headline text-xl font-semibold">
               Unlock Pathways
@@ -56,7 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
              <Button variant="ghost" asChild>
-                <Link href="/login">Log In</Link>
+                <Link href="/">Log In</Link>
             </Button>
             <Button asChild>
                 <Link href="#">Sign Up</Link>
@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </SheetTrigger>
             <SheetContent side="right" className="bg-primary text-primary-foreground">
               <nav className="grid gap-6 text-lg font-medium pt-8">
-              <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
+              <Link href="/home" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
                 <School className="size-7" />
                 <span className="font-headline text-xl font-semibold">
                   Unlock Pathways
@@ -97,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 ))}
                  <Link
-                    href="/login"
+                    href="/"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
                       'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80',
