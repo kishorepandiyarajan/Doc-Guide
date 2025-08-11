@@ -1,8 +1,9 @@
+
 'use client';
 
 import * as React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Briefcase,
   FileText,
@@ -11,11 +12,13 @@ import {
   MessageSquare,
   School,
   Menu,
+  LogOut,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { useToast } from '@/hooks/use-toast';
 
 const navItems = [
   { href: '/home', label: 'Home', icon: Home },
@@ -27,12 +30,27 @@ const navItems = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
   // Don't render the AppShell on the login or signup page
   if (pathname === '/' || pathname === '/signup') {
     return <main className="flex-1 p-4 sm:p-6">{children}</main>;
   }
+
+  const handleLogout = () => {
+    toast({
+      title: 'Logged Out',
+      description: 'You have been successfully logged out.',
+    });
+    router.push('/');
+  };
+
+  const handleMobileLogout = () => {
+    setIsMobileMenuOpen(false);
+    handleLogout();
+  };
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -60,11 +78,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
-             <Button variant="ghost" asChild>
-                <Link href="/">Log In</Link>
-            </Button>
-            <Button asChild>
-                <Link href="/signup">Sign Up</Link>
+             <Button variant="ghost" onClick={handleLogout}>
+                <LogOut className="mr-2" /> Log Out
             </Button>
           </nav>
 
@@ -101,17 +116,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {item.label}
                   </Link>
                 ))}
-                 <Link
-                    href="/"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                 <div
+                    onClick={handleMobileLogout}
                     className={cn(
-                      'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80',
-                      pathname === '/' ? 'text-primary-foreground bg-primary-foreground/10' : 'text-primary-foreground/60'
+                      'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80 cursor-pointer',
+                      'text-primary-foreground/60'
                     )}
                   >
-                    <Home className="h-5 w-5" />
-                    Login
-                  </Link>
+                    <LogOut className="h-5 w-5" />
+                    Log Out
+                  </div>
               </nav>
             </SheetContent>
           </Sheet>
