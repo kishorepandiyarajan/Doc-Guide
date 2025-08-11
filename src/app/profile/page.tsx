@@ -3,9 +3,9 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { AtSign, Briefcase, Info, Target, User, UserCheck, Edit, Save, Cake, MapPin, Calendar as CalendarIcon } from "lucide-react";
+import { AtSign, Briefcase, Target, User, UserCheck, Edit, Save, Cake, MapPin, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -137,7 +137,7 @@ export default function ProfilePage() {
                 onChange={setLocation}
               />
               <div className="flex items-start gap-4">
-                 <div className="flex-shrink-0"><Briefcase className="size-5 text-primary" />}
+                 <div className="flex-shrink-0"><Briefcase className="size-5 text-primary" /></div>
                  <div className="flex-1 space-y-2">
                    <Label className="text-sm font-medium text-muted-foreground">Role</Label>
                     {isEditing ? (
@@ -196,5 +196,5 @@ function ProfileDetailItem({ icon, label, value, isEditing, onChange }: { icon: 
         )}
       </div>
     </div>
-  )
+  );
 }
