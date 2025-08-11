@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { AtSign, Briefcase, Target, User, UserCheck, Edit, Save, Cake, MapPin, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
@@ -161,11 +160,16 @@ export default function ProfilePage() {
                  <div className="flex-1 space-y-2">
                     <Label className="text-sm font-medium text-muted-foreground">Purpose</Label>
                     {isEditing ? (
-                      <Textarea 
-                        value={purpose} 
-                        onChange={(e) => setPurpose(e.target.value)}
-                        rows={4}
-                      />
+                      <Select value={purpose} onValueChange={setPurpose}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select a purpose" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Documents availing process">Documents availing process</SelectItem>
+                          <SelectItem value="Searching scholarships">Searching scholarships</SelectItem>
+                          <SelectItem value="Preparing to crack jobs">Preparing to crack jobs</SelectItem>
+                        </SelectContent>
+                      </Select>
                     ) : (
                       <p className="font-semibold">{purpose}</p>
                     )}
