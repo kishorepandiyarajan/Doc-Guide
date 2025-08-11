@@ -1,9 +1,30 @@
 
+'use client';
+
+import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { AtSign, Briefcase, Info, Target, User, UserCheck } from "lucide-react";
+import { AtSign, Briefcase, Info, Target, User, UserCheck, Edit, Save } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProfilePage() {
+  const [isEditing, setIsEditing] = useState(false);
+  const [role, setRole] = useState("Student");
+  const [purpose, setPurpose] = useState("To find scholarships, prepare for job interviews, and get help with official documents.");
+  const { toast } = useToast();
+
+  const handleSave = () => {
+    setIsEditing(false);
+    toast({
+      title: "Profile Updated",
+      description: "Your changes have been saved successfully.",
+    });
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
@@ -27,11 +48,22 @@ export default function ProfilePage() {
 
         <div className="md:col-span-2">
           <Card>
-            <CardHeader>
-              <CardTitle>Account Details</CardTitle>
-              <CardDescription>
-                This is the information associated with your account.
-              </CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div>
+                <CardTitle>Account Details</CardTitle>
+                <CardDescription>
+                  {isEditing ? "Edit your information below." : "This is the information associated with your account."}
+                </CardDescription>
+              </div>
+              {isEditing ? (
+                <Button onClick={handleSave}>
+                  <Save className="mr-2 size-4" /> Save Changes
+                </Button>
+              ) : (
+                <Button variant="outline" onClick={() => setIsEditing(true)}>
+                  <Edit className="mr-2 size-4" /> Edit Profile
+                </Button>
+              )}
             </CardHeader>
             <CardContent className="space-y-6">
               <ProfileDetailItem
@@ -44,16 +76,43 @@ export default function ProfilePage() {
                 label="Status"
                 value="Active"
               />
-              <ProfileDetailItem
-                icon={<Briefcase className="size-5 text-primary" />}
-                label="Role"
-                value="Student"
-              />
-              <ProfileDetailItem
-                icon={<Target className="size-5 text-primary" />}
-                label="Purpose"
-                value="To find scholarships, prepare for job interviews, and get help with official documents."
-              />
+              <div className="flex items-start gap-4">
+                 <div className="flex-shrink-0"><Briefcase className="size-5 text-primary" /></div>
+                 <div className="flex-1 space-y-2">
+                   <Label>Role</Label>
+                    {isEditing ? (
+                      <Select value={role} onValueChange={setRole}>
+                        <SelectTrigger className="w-full md:w-[250px]">
+                          <SelectValue placeholder="Select a role" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Student">Student</SelectItem>
+                          <SelectItem value="Job Seeker">Job Seeker</SelectItem>
+                          <SelectItem value="Parent">Parent</SelectItem>
+                          <SelectItem value="Educator">Educator</SelectItem>
+                          <SelectItem value="Employee">Employee</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <p className="font-semibold">{role}</p>
+                    )}
+                 </div>
+              </div>
+               <div className="flex items-start gap-4">
+                 <div className="flex-shrink-0"><Target className="size-5 text-primary" /></div>
+                 <div className="flex-1 space-y-2">
+                    <Label>Purpose</Label>
+                    {isEditing ? (
+                      <Textarea 
+                        value={purpose} 
+                        onChange={(e) => setPurpose(e.target.value)}
+                        rows={4}
+                      />
+                    ) : (
+                      <p className="font-semibold">{purpose}</p>
+                    )}
+                 </div>
+              </div>
             </CardContent>
           </Card>
         </div>
