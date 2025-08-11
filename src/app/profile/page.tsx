@@ -2,20 +2,24 @@
 'use client';
 
 import { useState } from "react";
+import { format } from "date-fns";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { AtSign, Briefcase, Info, Target, User, UserCheck, Edit, Save, Cake, MapPin } from "lucide-react";
+import { AtSign, Briefcase, Info, Target, User, UserCheck, Edit, Save, Cake, MapPin, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { cn } from "@/lib/utils";
 
 export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
   const [fullName, setFullName] = useState("Web User");
-  const [dob, setDob] = useState("January 1, 2000");
+  const [dob, setDob] = useState<Date | undefined>(new Date("2000-01-01"));
   const [location, setLocation] = useState("San Francisco, CA");
   const [role, setRole] = useState("Student");
   const [purpose, setPurpose] = useState("To find scholarships, prepare for job interviews, and get help with official documents.");
@@ -90,13 +94,38 @@ export default function ProfilePage() {
                 value="Active"
                 isEditing={false}
               />
-               <ProfileDetailItem
-                icon={<Cake className="size-5 text-primary" />}
-                label="Date of Birth"
-                value={dob}
-                isEditing={isEditing}
-                onChange={setDob}
-              />
+               <div className="flex items-start gap-4">
+                <div className="flex-shrink-0"><Cake className="size-5 text-primary" /></div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-muted-foreground">Date of Birth</p>
+                  {isEditing ? (
+                     <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant={"outline"}
+                            className={cn(
+                              "w-full justify-start text-left font-normal",
+                              !dob && "text-muted-foreground"
+                            )}
+                          >
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {dob ? format(dob, "PPP") : <span>Pick a date</span>}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0">
+                          <Calendar
+                            mode="single"
+                            selected={dob}
+                            onSelect={setDob}
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                  ) : (
+                    <p className="font-semibold">{dob ? format(dob, "PPP") : 'Not set'}</p>
+                  )}
+                </div>
+              </div>
                <ProfileDetailItem
                 icon={<MapPin className="size-5 text-primary" />}
                 label="Location"
