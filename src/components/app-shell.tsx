@@ -29,6 +29,7 @@ const navItems = [
   { href: '/scholarships', label: 'Scholarships', icon: GraduationCap },
   { href: '/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/chatbot', label: 'Lynx', icon: MessageSquare },
+  { href: '/profile', label: 'Profile', icon: User },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -84,14 +85,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ))}
             </nav>
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
+               <Link href="/profile" className="flex items-center gap-2">
                 <Avatar className="size-8">
                   <AvatarFallback>
                     <User className="size-5" />
                   </AvatarFallback>
                 </Avatar>
                 <span className="text-sm font-medium">User</span>
-              </div>
+              </Link>
               <Button variant="ghost" size="sm" onClick={handleLogout}>
                   <LogOut className="mr-2" /> Log Out
               </Button>
@@ -134,14 +135,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </nav>
               <div className="mt-auto flex flex-col gap-4">
                 <Separator className="bg-primary-foreground/20" />
-                <div className="flex items-center gap-3 px-3">
+                <Link href="/profile" className="flex items-center gap-3 px-3" onClick={() => setIsMobileMenuOpen(false)}>
                    <Avatar className="size-9">
                     <AvatarFallback>
                       <User className="size-5" />
                     </AvatarFallback>
                   </Avatar>
                   <span className="font-medium">User</span>
-                </div>
+                </Link>
                 <div
                   onClick={handleMobileLogout}
                   className={cn(
