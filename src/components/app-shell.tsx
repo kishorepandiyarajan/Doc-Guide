@@ -36,7 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="flex items-center gap-2">
             <School className="size-7" />
             <span className="font-headline text-xl font-semibold">
-              Doc Guide
+              Unlock Pathways
             </span>
           </Link>
 
@@ -55,6 +55,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+             <Button variant="ghost" asChild>
+                <Link href="/login">Log In</Link>
+            </Button>
+            <Button asChild>
+                <Link href="#">Sign Up</Link>
+            </Button>
           </nav>
 
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -73,7 +79,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
                 <School className="size-7" />
                 <span className="font-headline text-xl font-semibold">
-                  Doc Guide
+                  Unlock Pathways
                 </span>
               </Link>
                 {navItems.map((item) => (
@@ -90,6 +96,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {item.label}
                   </Link>
                 ))}
+                 <Link
+                    href="/login"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={cn(
+                      'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80',
+                      pathname === '/login' ? 'text-primary-foreground bg-primary-foreground/10' : 'text-primary-foreground/60'
+                    )}
+                  >
+                    <Home className="h-5 w-5" />
+                    Login
+                  </Link>
               </nav>
             </SheetContent>
           </Sheet>

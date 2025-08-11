@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-8 md:gap-12">
       <header className="flex flex-col gap-4">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">Welcome to Doc Guide</h1>
+        <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">Welcome to Unlock Pathways</h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl">
           Your all-in-one platform to seamlessly acquire documents, find scholarships, and land your dream job. Let's unlock your future, together.
         </p>
@@ -66,7 +66,9 @@ function FeatureCard({ href, icon, title, description }: FeatureCardProps) {
       <CardContent>
         <Button asChild variant="outline" className="w-full">
           <Link href={href}>
-            Get Started <ArrowRight className="ml-2 size-4" />
+            <span className="flex items-center">
+              Get Started <ArrowRight className="ml-2 size-4" />
+            </span>
           </Link>
         </Button>
       </CardContent>
