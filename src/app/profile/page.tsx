@@ -4,15 +4,19 @@
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { AtSign, Briefcase, Info, Target, User, UserCheck, Edit, Save } from "lucide-react";
+import { AtSign, Briefcase, Info, Target, User, UserCheck, Edit, Save, Cake, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
 
 export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
+  const [fullName, setFullName] = useState("Web User");
+  const [dob, setDob] = useState("January 1, 2000");
+  const [location, setLocation] = useState("San Francisco, CA");
   const [role, setRole] = useState("Student");
   const [purpose, setPurpose] = useState("To find scholarships, prepare for job interviews, and get help with official documents.");
   const { toast } = useToast();
@@ -41,7 +45,15 @@ export default function ProfilePage() {
             </AvatarFallback>
           </Avatar>
           <div className="text-center">
-            <h2 className="text-2xl font-bold font-headline">Web User</h2>
+            {isEditing ? (
+              <Input 
+                className="text-2xl font-bold font-headline text-center"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+              />
+            ) : (
+              <h2 className="text-2xl font-bold font-headline">{fullName}</h2>
+            )}
             <p className="text-muted-foreground">web@gmail.com</p>
           </div>
         </div>
@@ -70,16 +82,32 @@ export default function ProfilePage() {
                 icon={<AtSign className="size-5 text-primary" />}
                 label="Email"
                 value="web@gmail.com"
+                isEditing={false}
               />
               <ProfileDetailItem
                 icon={<UserCheck className="size-5 text-primary" />}
                 label="Status"
                 value="Active"
+                isEditing={false}
+              />
+               <ProfileDetailItem
+                icon={<Cake className="size-5 text-primary" />}
+                label="Date of Birth"
+                value={dob}
+                isEditing={isEditing}
+                onChange={setDob}
+              />
+               <ProfileDetailItem
+                icon={<MapPin className="size-5 text-primary" />}
+                label="Location"
+                value={location}
+                isEditing={isEditing}
+                onChange={setLocation}
               />
               <div className="flex items-start gap-4">
                  <div className="flex-shrink-0"><Briefcase className="size-5 text-primary" /></div>
                  <div className="flex-1 space-y-2">
-                   <Label>Role</Label>
+                   <Label className="text-sm font-medium text-muted-foreground">Role</Label>
                     {isEditing ? (
                       <Select value={role} onValueChange={setRole}>
                         <SelectTrigger className="w-full md:w-[250px]">
@@ -101,7 +129,7 @@ export default function ProfilePage() {
                <div className="flex items-start gap-4">
                  <div className="flex-shrink-0"><Target className="size-5 text-primary" /></div>
                  <div className="flex-1 space-y-2">
-                    <Label>Purpose</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Purpose</Label>
                     {isEditing ? (
                       <Textarea 
                         value={purpose} 
@@ -121,13 +149,21 @@ export default function ProfilePage() {
   );
 }
 
-function ProfileDetailItem({ icon, label, value }: { icon: React.ReactNode, label: string, value: string }) {
+function ProfileDetailItem({ icon, label, value, isEditing, onChange }: { icon: React.ReactNode, label: string, value: string, isEditing: boolean, onChange?: (value: string) => void }) {
   return (
     <div className="flex items-start gap-4">
       <div className="flex-shrink-0">{icon}</div>
       <div className="flex-1">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
-        <p className="font-semibold">{value}</p>
+        {isEditing && onChange ? (
+          <Input 
+            value={value} 
+            onChange={(e) => onChange(e.target.value)}
+            className="font-semibold"
+          />
+        ) : (
+          <p className="font-semibold">{value}</p>
+        )}
       </div>
     </div>
   )
