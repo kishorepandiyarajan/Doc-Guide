@@ -137,7 +137,7 @@ export default function ProfilePage() {
                 onChange={setLocation}
               />
               <div className="flex items-start gap-4">
-                 <div className="flex-shrink-0"><Briefcase className="size-5 text-primary" /></div>
+                 <div className="flex-shrink-0"><Briefcase className="size-5 text-primary" />}
                  <div className="flex-1 space-y-2">
                    <Label className="text-sm font-medium text-muted-foreground">Role</Label>
                     {isEditing ? (
@@ -148,8 +148,6 @@ export default function ProfilePage() {
                         <SelectContent>
                           <SelectItem value="Student">Student</SelectItem>
                           <SelectItem value="Job Seeker">Job Seeker</SelectItem>
-                          <SelectItem value="Parent">Parent</SelectItem>
-                          <SelectItem value="Educator">Educator</SelectItem>
                           <SelectItem value="Employee">Employee</SelectItem>
                         </SelectContent>
                       </Select>
