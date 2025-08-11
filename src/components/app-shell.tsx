@@ -29,6 +29,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
+  // Don't render the AppShell on the login or signup page
+  if (pathname === '/' || pathname === '/signup') {
+    return <main className="flex-1 p-4 sm:p-6">{children}</main>;
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
@@ -59,7 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link href="/">Log In</Link>
             </Button>
             <Button asChild>
-                <Link href="#">Sign Up</Link>
+                <Link href="/signup">Sign Up</Link>
             </Button>
           </nav>
 
@@ -101,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
                       'flex items-center gap-4 rounded-lg px-3 py-2 transition-colors hover:text-primary-foreground/80',
-                      pathname === '/login' ? 'text-primary-foreground bg-primary-foreground/10' : 'text-primary-foreground/60'
+                      pathname === '/' ? 'text-primary-foreground bg-primary-foreground/10' : 'text-primary-foreground/60'
                     )}
                   >
                     <Home className="h-5 w-5" />

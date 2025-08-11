@@ -10,10 +10,19 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import { School } from "lucide-react";
 
 export default function LoginPage() {
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-10rem)]">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-background">
+       <header className="absolute top-0 left-0 w-full p-4 sm:p-6">
+         <Link href="/home" className="flex items-center gap-2">
+            <School className="size-8 text-primary" />
+            <span className="font-headline text-2xl font-semibold text-primary">
+              Unlock Pathways
+            </span>
+          </Link>
+      </header>
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="font-headline text-3xl">Log In</CardTitle>
@@ -37,7 +46,7 @@ export default function LoginPage() {
           </Button>
           <div className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{' '}
-            <Link href="#" className="font-medium text-primary hover:underline">
+            <Link href="/signup" className="font-medium text-primary hover:underline">
               Sign up
             </Link>
           </div>
