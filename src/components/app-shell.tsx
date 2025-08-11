@@ -74,10 +74,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6 md:hidden">
           <SidebarTrigger asChild>
             <Button variant="outline" size="icon" className="shrink-0">
-              <React.Fragment>
-                <School className="size-5" />
-                <span className="sr-only">Toggle navigation menu</span>
-              </React.Fragment>
+              <School className="size-5" />
+              <span className="sr-only">Toggle navigation menu</span>
             </Button>
           </SidebarTrigger>
         </header>

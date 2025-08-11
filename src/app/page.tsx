@@ -66,9 +66,7 @@ function FeatureCard({ href, icon, title, description }: FeatureCardProps) {
       <CardContent>
         <Button asChild variant="outline" className="w-full">
           <Link href={href}>
-            <React.Fragment>
               Get Started <ArrowRight className="ml-2 size-4" />
-            </React.Fragment>
           </Link>
         </Button>
       </CardContent>

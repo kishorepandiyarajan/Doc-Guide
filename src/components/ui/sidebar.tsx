@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -278,10 +279,8 @@ const SidebarTrigger = React.forwardRef<
       }}
       {...props}
     >
-      <React.Fragment>
-        <PanelLeft />
-        <span className="sr-only">Toggle Sidebar</span>
-      </React.Fragment>
+      <PanelLeft />
+      <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
 })
